@@ -9,7 +9,6 @@ export const en = {
   },
   intro: {
     loading: 'Loading',
-    skip: 'Skip intro',
   },
   nav: {
     about: 'About',

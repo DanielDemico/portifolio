@@ -81,7 +81,7 @@ Utilitários próprios: `container-page`, `text-gradient`. Classes do hero: `her
 
 Arquivo [src/components/intro/Intro.tsx](src/components/intro/Intro.tsx) e o símbolo em [BrandMark.tsx](src/components/intro/BrandMark.tsx).
 
-1. Um **carregamento falso** (contador `000%` → `100%` com pausas irregulares e uma barra).
+1. Um indicador de carregamento discreto: **três pontinhos** pulsando em sequência, no rodapé da tela (sem porcentagem nem barra).
 2. A logo **surge peça por peça**: os 3 crescentes, de fora para dentro, cada um com contorno desenhado, depois preenchimento e rotação a partir do centro da espiral. Por último, a **esfera** aparece com efeito de mola.
 3. **Logo abaixo, o nome** (`site.name`), com as letras subindo de dentro de uma máscara.
 4. A tela **desliza para a esquerda** em duas camadas (o conteúdo e uma faixa roxa logo atrás) e **revela o site**, que já estava renderizado por baixo.
@@ -89,7 +89,7 @@ Arquivo [src/components/intro/Intro.tsx](src/components/intro/Intro.tsx) e o sí
 
 - Duração ajustável em `site.introDurationMs` ([src/config/site.ts](src/config/site.ts)).
 - A intro segue o tema: fundo claro com logo "fundo claro", fundo escuro com logo "fundo escuro".
-- Tem o botão "Skip intro", trava a rolagem enquanto está na tela e é encurtada para quem prefere menos movimento (`prefers-reduced-motion`).
+- **Não** tem botão de pular (o dono pediu para remover). Trava a rolagem enquanto está na tela e é encurtada para quem prefere menos movimento (`prefers-reduced-motion`).
 
 ## 5. O Hero (cinematográfico)
 

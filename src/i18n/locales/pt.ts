@@ -8,7 +8,6 @@ export const pt: Dictionary = {
   },
   intro: {
     loading: 'Carregando',
-    skip: 'Pular introdução',
   },
   nav: {
     about: 'Sobre',

@@ -1,11 +1,11 @@
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { BrandMark, BRAND_MARK_DURATION } from './BrandMark'
 import { useI18n } from '@/i18n/I18nProvider'
 import { site } from '@/config/site'
 
 /**
- * INTRO — carregamento falso + logo surgindo peça por peça + nome.
+ * INTRO — três pontinhos de carregamento + logo surgindo peça por peça + nome.
  * Depois, a tela desliza para a ESQUERDA (duas camadas: conteúdo e uma faixa roxa
  * logo atrás) revelando o site, que já está renderizado por baixo.
  *
@@ -36,20 +36,11 @@ export function Intro({ onLeave, onDone }: IntroProps) {
   const total = reduce ? 0.6 : site.introDurationMs / 1000
   const nameDelay = reduce ? 0 : BRAND_MARK_DURATION - 0.3
 
-  // Contador de "carregamento" com pausas irregulares para parecer real.
-  const progress = useMotionValue(0)
-  const percent = useTransform(progress, (v) => String(Math.round(v)).padStart(3, '0'))
-  const barScale = useTransform(progress, (v) => v / 100)
-
+  // Tempo total da intro; ao terminar, a cortina sai.
   useEffect(() => {
-    const controls = animate(progress, [0, 18, 46, 52, 81, 94, 100], {
-      duration: total,
-      times: [0, 0.14, 0.38, 0.5, 0.72, 0.86, 1],
-      ease: 'easeInOut',
-      onComplete: () => setPhase('leaving'),
-    })
-    return () => controls.stop()
-  }, [progress, total])
+    const id = window.setTimeout(() => setPhase('leaving'), total * 1000)
+    return () => window.clearTimeout(id)
+  }, [total])
 
   // Trava a rolagem enquanto a intro está na tela.
   useEffect(() => {
@@ -116,26 +107,27 @@ export function Intro({ onLeave, onDone }: IntroProps) {
           </h1>
         </motion.div>
 
-        {/* Barra de carregamento falso */}
-        <div className="absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] mx-auto w-[min(22rem,80vw)]">
-          <div className="mb-2 flex items-baseline justify-between font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            <span>{t.intro.loading}</span>
-            <span className="tabular-nums text-fg">
-              <motion.span>{percent}</motion.span>%
-            </span>
-          </div>
-          <div className="h-[2px] w-full overflow-hidden rounded-full bg-border">
-            <motion.div className="h-full origin-left bg-primary" style={{ scaleX: barScale }} />
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setPhase('leaving')}
-          className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] rounded-full px-3 py-2 text-xs font-medium uppercase tracking-[0.18em] text-subtle transition-colors hover:text-fg"
+        {/* Indicador de carregamento: três pontinhos pulsando em sequência */}
+        <div
+          role="status"
+          className="absolute inset-x-0 bottom-[max(2.5rem,env(safe-area-inset-bottom))] flex justify-center gap-2"
         >
-          {t.intro.skip}
-        </button>
+          <span className="sr-only">{t.intro.loading}</span>
+          {[0, 1, 2].map((i) => (
+            <motion.span
+              key={i}
+              aria-hidden
+              className="h-2 w-2 rounded-full bg-primary"
+              initial={{ opacity: 0.25, y: 0 }}
+              animate={reduce ? { opacity: 0.6 } : { opacity: [0.25, 1, 0.25], y: [0, -5, 0] }}
+              transition={
+                reduce
+                  ? { duration: 0.2 }
+                  : { duration: 0.9, ease: 'easeInOut', repeat: Infinity, delay: i * 0.15 }
+              }
+            />
+          ))}
+        </div>
       </motion.div>
     </div>
   )

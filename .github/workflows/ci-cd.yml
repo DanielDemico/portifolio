@@ -67,7 +67,17 @@ jobs:
         env:
           VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
           VM_KNOWN_HOSTS: ${{ secrets.VM_KNOWN_HOSTS }}
+          VM_HOST: ${{ secrets.VM_HOST }}
         run: |
+          # Segredo ausente chega vazio, sem erro: avisa aqui, com o nome, em vez de falhar no ssh.
+          faltando=""
+          for nome in VM_HOST VM_SSH_KEY VM_KNOWN_HOSTS; do
+            [ -n "${!nome}" ] || faltando="$faltando $nome"
+          done
+          if [ -n "$faltando" ]; then
+            echo "::error::Segredos vazios ou inexistentes:$faltando (Settings → Secrets and variables → Actions → aba Secrets)"
+            exit 1
+          fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$VM_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
