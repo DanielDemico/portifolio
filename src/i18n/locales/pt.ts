@@ -42,18 +42,19 @@ export const pt: Dictionary = {
       'Sou Daniel Demico, profissional de tecnologia formado em Big Data no Agronegócio pela FATEC Shunji Nishimura, com foco em DevOps, infraestrutura em nuvem e segurança de aplicações. Minha base combina engenharia de software, automação e pesquisa aplicada: fui bolsista de iniciação científica pela FAPESP (Projeto SB100), onde atuei no desenvolvimento de arquiteturas RAG com controle de alucinação em LLMs, experiência que consolidou meu rigor em validação empírica e confiabilidade de sistemas. Também passei pela área de Inteligência de Mercado da Jacto Portáteis, construindo automações e pipelines de extração de dados em Python voltados para ganho de escala e eliminação de gargalos operacionais.',
       'Na Sinalterra, onde sou cofundador e desenvolvedor, colaborei diretamente na conteinerização, na operação em produção e na evolução da infraestrutura em nuvem da plataforma — participando desde a arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) até a migração para o Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). Nesse ambiente, atuei na configuração da camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e desenvolvi suítes automatizadas de testes unitários e de integração ponta a ponta para validar pipelines geoespaciais com dados reais. Trabalho diariamente com Linux, Docker, Python, C# (.NET), PostgreSQL e Flyway, conectando desenvolvimento, automação e operação segura.',
     ],
-    photoAlt: 'Foto de Daniel Demico',
   },
   skills: {
     eyebrow: '02 — Habilidades',
     title: 'Ferramentas e tecnologias',
-    subtitle: '[Placeholder — a stack que você usa no dia a dia.]',
-    groups: [
-      { name: 'DevOps & Cloud', items: ['Docker', 'Linux', 'GCP', 'AWS', 'Nginx', 'Cloudflare', 'Flyway'] },
-      { name: 'Backend & Dados', items: ['Python', 'C# (.NET)', 'FastAPI / Django', 'PostgreSQL / PostGIS', 'SQL Server', 'RabbitMQ'] },
-      { name: 'Segurança & Qualidade', items: ['Pytest (Unitário e E2E)', 'Proxy Reverso & SSL', 'Edge CDN & DNS', 'Transações ACID'] },
-      { name: 'Frontend & Ferramentas', items: ['TypeScript', 'React / Next.js', 'Git / GitHub', 'Docker Compose'] },
-    ],
+    subtitle: 'Tudo o que uso no trabalho e nos projetos abaixo, agrupado por área.',
+    groups: {
+      devops: 'DevOps & Cloud',
+      backend: 'Backend & APIs',
+      security: 'Segurança & Qualidade',
+      data: 'Dados & Bancos',
+      ai: 'IA & Visão Computacional',
+      frontend: 'Frontend',
+    },
   },
   projects: {
     eyebrow: '03 — Projetos',
@@ -118,19 +119,37 @@ export const pt: Dictionary = {
   experience: {
     eyebrow: '04 — Experiência',
     title: 'Onde já trabalhei',
-    items: [
-      { period: '[Ano] — Atual', role: '[Cargo]', company: '[Empresa]', description: '[O que você fez lá.]' },
-      { period: '[Ano] — [Ano]', role: '[Cargo]', company: '[Empresa]', description: '[O que você fez lá.]' },
-    ],
+    items: {
+      sinalterra: {
+        period: '[Ano] — Atual',
+        role: 'Desenvolvedor',
+        company: 'Sinalterra',
+        description:
+          'Conteinerização, operação em produção e evolução da infraestrutura em nuvem da plataforma: da arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) à migração para o Google Cloud (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). Configurei a camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e escrevi suítes de testes unitários e de integração ponta a ponta que validam pipelines geoespaciais com dados reais.',
+      },
+      jacto: {
+        period: '2024 — 2025',
+        role: 'Estagiário em Inteligência de Mercado',
+        company: 'Jacto Portáteis',
+        description:
+          'Automações e pipelines de extração de dados em Python para a área de Inteligência de Mercado, com foco em ganhar escala e eliminar gargalos operacionais.',
+      },
+    },
   },
   contact: {
     eyebrow: '05 — Contato',
     title: 'Vamos construir algo juntos',
-    body: '[Placeholder — um convite para entrar em contato.]',
-    cta: 'Enviar um e-mail',
+    body: 'Se algum problema anda tirando o seu sono, vai ser um prazer transformar essa dor de cabeça em uma solução elegante, que simplesmente funciona. Me chama no WhatsApp e a gente conversa.',
+    cta: 'Chamar no WhatsApp',
+    whatsappMessage: 'Olá! Vi seu portfólio e gostaria de conversar.',
+  },
+  tech: {
+    e2e: 'Testes unitários e E2E',
+    reverseProxy: 'Proxy reverso & SSL',
+    edgeCdn: 'CDN & DNS na borda',
+    acid: 'Transações ACID',
   },
   footer: {
     rights: 'Todos os direitos reservados.',
-    made: 'Desenhado e construído com cuidado.',
   },
 }

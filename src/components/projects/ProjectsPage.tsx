@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, ArrowRight, Mail } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useI18n } from '@/i18n/I18nProvider'
 import { PROJECTS_PAGE, projects, type ProjectMeta } from '@/config/projects'
-import { site } from '@/config/site'
+import { whatsappUrl } from '@/config/site'
+import { WhatsAppIcon } from '@/components/ui/BrandIcons'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/sections/Sections'
 import { ButtonLink, Reveal } from '@/components/ui/primitives'
@@ -317,8 +318,8 @@ function EndCta() {
             <h2 className="mx-auto max-w-2xl text-3xl font-bold text-fg sm:text-4xl">{e.title}</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted">{e.body}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <ButtonLink href={`mailto:${site.email}`}>
-                <Mail size={16} /> {t.contact.cta}
+              <ButtonLink href={whatsappUrl(t.contact.whatsappMessage)} external>
+                <WhatsAppIcon size={18} /> {t.contact.cta}
               </ButtonLink>
               <ButtonLink href="/" variant="ghost">
                 <ArrowLeft size={16} /> {e.home}

@@ -1,7 +1,10 @@
-import { Mail } from 'lucide-react'
 import { useI18n } from '@/i18n/I18nProvider'
-import { site } from '@/config/site'
+import { site, whatsappUrl } from '@/config/site'
+import { WhatsAppIcon } from '@/components/ui/BrandIcons'
+import { skillGroups } from '@/config/skills'
+import { experience } from '@/config/experience'
 import { ButtonLink, Reveal, SectionHeading, SpotlightCard } from '@/components/ui/primitives'
+import { TechIcon, TechList, useTechLabel } from '@/components/ui/Tech'
 
 /*
  * PLACEHOLDERS das seções do portfólio. Todo texto vem de src/i18n/locales.
@@ -10,18 +13,22 @@ import { ButtonLink, Reveal, SectionHeading, SpotlightCard } from '@/components/
 
 /* ---------------------------------- Marquee ---------------------------------- */
 export function Marquee() {
-  const { t } = useI18n()
-  const words = t.skills.groups.flatMap((g) => [g.name, ...g.items])
-  const row = [...words, ...words]
+  const label = useTechLabel()
+  const ids = skillGroups.flatMap((g) => g.items)
+  const row = [...ids, ...ids]
 
   return (
     <div aria-hidden className="relative overflow-hidden border-y border-border bg-surface py-5">
-      {/* animate-marquee: keyframes em CSS (global.css), roda no compositor */}
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-2xl font-bold text-subtle sm:text-3xl">
-        {row.map((w, i) => (
-          <span key={i} className="flex items-center gap-10">
-            {w}
-            <span className="text-primary">✦</span>
+      {/* animate-marquee: keyframes em CSS (global.css), roda no compositor.
+          A duração cresce com a lista, para a velocidade não mudar quando entram tecnologias. */}
+      <div
+        className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-2xl font-bold text-subtle sm:text-3xl"
+        style={{ animationDuration: `${ids.length * 2.5}s` }}
+      >
+        {row.map((id, i) => (
+          <span key={i} className="flex items-center gap-3">
+            <TechIcon id={id} size={26} className="text-primary" />
+            {label(id)}
           </span>
         ))}
       </div>
@@ -35,30 +42,12 @@ export function About() {
   return (
     <section id="about" className="container-page py-20 sm:py-28">
       <SectionHeading eyebrow={t.about.eyebrow} title={t.about.title} />
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-        {/* Foto (public/eu_linkedin.jpg — 200×200; troque por uma maior, ≥ 640px, para ficar nítida) */}
-        <Reveal className="group relative mx-auto aspect-square w-full max-w-[17rem] sm:max-w-[19rem] lg:mx-0 lg:justify-self-center">
-          <div className="absolute inset-0 rotate-[5deg] rounded-[2rem] bg-gradient-to-br from-brand-purple-deep via-brand-purple to-brand-purple-light transition-transform duration-500 group-hover:rotate-[8deg]" />
-          <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-border bg-elevated">
-            <img
-              src="/eu_linkedin.jpg"
-              alt={t.about.photoAlt}
-              width={200}
-              height={200}
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        </Reveal>
-
-        <div className="flex max-w-2xl flex-col justify-center gap-5">
-          {t.about.paragraphs.map((p, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <p className="text-base text-muted sm:text-lg">{p}</p>
-            </Reveal>
-          ))}
-        </div>
+      <div className="flex max-w-3xl flex-col gap-5">
+        {t.about.paragraphs.map((p, i) => (
+          <Reveal key={i} delay={i * 0.08}>
+            <p className="text-base text-muted sm:text-lg">{p}</p>
+          </Reveal>
+        ))}
       </div>
     </section>
   )
@@ -71,17 +60,11 @@ export function Skills() {
     <section id="skills" className="container-page py-20 sm:py-28">
       <SectionHeading eyebrow={t.skills.eyebrow} title={t.skills.title} subtitle={t.skills.subtitle} />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {t.skills.groups.map((g, i) => (
-          <Reveal key={g.name} delay={i * 0.08}>
+        {skillGroups.map((g, i) => (
+          <Reveal key={g.key} delay={i * 0.08}>
             <SpotlightCard className="h-full p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-fg">{g.name}</h3>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {g.items.map((s, j) => (
-                  <li key={j} className="rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted">
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-xl font-bold text-fg">{t.skills.groups[g.key]}</h3>
+              <TechList items={g.items} className="mt-5" />
             </SpotlightCard>
           </Reveal>
         ))}
@@ -101,18 +84,22 @@ export function Experience() {
     <section id="experience" className="container-page py-20 sm:py-28">
       <SectionHeading eyebrow={t.experience.eyebrow} title={t.experience.title} />
       <ol className="relative ml-2 border-l border-border sm:ml-4">
-        {t.experience.items.map((e, i) => (
-          <Reveal key={i} delay={i * 0.08}>
-            <li className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
-              <span className="absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 border-bg bg-primary ring-4 ring-primary/15" />
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">{e.period}</p>
-              <h3 className="mt-2 text-xl font-bold text-fg sm:text-2xl">
-                {e.role} <span className="text-muted">· {e.company}</span>
-              </h3>
-              <p className="mt-2 max-w-2xl text-muted">{e.description}</p>
+        {experience.map(({ key, stack }, i) => {
+          const e = t.experience.items[key]
+          return (
+            <li key={key} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
+              <Reveal delay={i * 0.08}>
+                <span className="absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 border-bg bg-primary ring-4 ring-primary/15" />
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">{e.period}</p>
+                <h3 className="mt-2 text-xl font-bold text-fg sm:text-2xl">
+                  {e.role} <span className="text-muted">· {e.company}</span>
+                </h3>
+                <p className="mt-3 max-w-2xl text-muted">{e.description}</p>
+                <TechList items={stack} className="mt-5 max-w-2xl" />
+              </Reveal>
             </li>
-          </Reveal>
-        ))}
+          )
+        })}
       </ol>
     </section>
   )
@@ -132,8 +119,8 @@ export function Contact() {
             <h2 className="mx-auto max-w-3xl text-3xl font-extrabold text-brand-offwhite sm:text-5xl">{t.contact.title}</h2>
             <p className="mx-auto mt-5 max-w-xl text-[#C4B5FD]">{t.contact.body}</p>
             <div className="mt-10 flex justify-center">
-              <ButtonLink href={`mailto:${site.email}`}>
-                <Mail size={16} /> {t.contact.cta}
+              <ButtonLink href={whatsappUrl(t.contact.whatsappMessage)} external>
+                <WhatsAppIcon size={18} /> {t.contact.cta}
               </ButtonLink>
             </div>
           </div>
@@ -159,7 +146,6 @@ export function Footer() {
           <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary">
             LinkedIn
           </a>
-          <span className="hidden md:inline">{t.footer.made}</span>
         </div>
       </div>
     </footer>

@@ -1,6 +1,8 @@
 import { useI18n } from '@/i18n/I18nProvider'
 import { imageSources, type ProjectMeta } from '@/config/projects'
 import type { ProjectText } from '@/i18n/locales/work.en'
+import type { StackItem } from '@/config/tech'
+import { TechList } from '@/components/ui/Tech'
 import { CryptoChart } from './CryptoChart'
 import { useImageText } from './Shot'
 
@@ -10,17 +12,9 @@ export function useProjectText(project: ProjectMeta): ProjectText {
   return t.work[project.key] as ProjectText
 }
 
-/** Etiquetas de tecnologia (nomes técnicos não se traduzem). */
-export function Tags({ items, className = '' }: { items: string[]; className?: string }) {
-  return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
-      {items.map((tag) => (
-        <li key={tag} className="rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[11px] text-primary">
-          {tag}
-        </li>
-      ))}
-    </ul>
-  )
+/** Etiquetas da stack do projeto, com ícone (catálogo em src/config/tech.ts). */
+export function Tags({ items, className = '' }: { items: readonly StackItem[]; className?: string }) {
+  return <TechList items={items} variant="tag" className={className} />
 }
 
 /**

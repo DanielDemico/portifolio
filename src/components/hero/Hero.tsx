@@ -225,7 +225,7 @@ export function Hero({ play }: { play: boolean }) {
           <Spread text={t.hero.role} spread={0.35} play={play} transition={{ duration: 2.1, ease: CINE, delay: 0.4 }} />
         </motion.p>
 
-        <div className="mt-12 flex w-full max-w-md flex-col items-start text-left sm:mt-14 sm:max-w-lg lg:-translate-x-[18%]">
+        <div className="mt-12 flex w-full max-w-md flex-col items-center text-center sm:mt-14 sm:max-w-xl">
           <motion.p {...show(0.6)} className="font-mono text-xs leading-relaxed text-muted sm:text-[13px]">
             {t.hero.tagline}
           </motion.p>

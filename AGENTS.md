@@ -185,4 +185,4 @@ São duas páginas (Vite multi-page, `build.rolldownOptions.input` em `vite.conf
 
 ## 9. Placeholders atuais
 
-Ainda precisam de conteúdo real (dono do projeto): nome de exibição, cargo, tagline, e-mail e redes (`site.ts`), parágrafos da história no "Sobre" (sem números ou estatísticas: o portfólio é de nível júnior), foto em resolução maior, habilidades, experiências e textos de contato. Nos projetos, vale o dono revisar o papel e o contexto de cada um (cliente, equipe, evento), que foram escritos a partir do código e dos READMEs.
+Ainda precisam de conteúdo real (dono do projeto): nome de exibição, cargo, tagline, e-mail e redes (`site.ts`), parágrafos da história no "Sobre" (sem números ou estatísticas: o portfólio é de nível júnior; o dono pediu para não ter foto), habilidades, experiências e textos de contato. Nos projetos, vale o dono revisar o papel e o contexto de cada um (cliente, equipe, evento), que foram escritos a partir do código e dos READMEs.

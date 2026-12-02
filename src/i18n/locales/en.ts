@@ -34,9 +34,10 @@ export const en = {
   },
   hero: {
     role: 'Backend Developer, specializing in DevOps and Security',
-    tagline: '[Two or three lines about what you build, how you work and why it matters. Keep it short.]',
+    tagline:
+      'I set up containerized cloud environments (GCP and AWS), configure edge layers and build automations and end-to-end tests to keep applications secure, lean and resilient in production.',
     ctaPrimary: 'See my work',
-    location: '[City] — [Country]',
+    location: 'Tupã - Brazil',
   },
   about: {
     eyebrow: '01 — About',
@@ -45,17 +46,20 @@ export const en = {
       "I'm Daniel Demico, a technology professional with a degree in Big Data in Agribusiness from FATEC Shunji Nishimura, focused on DevOps, cloud infrastructure and application security. My background combines software engineering, automation and applied research: I held a FAPESP undergraduate research fellowship (SB100 Project), where I worked on RAG architectures with hallucination control for LLMs, an experience that strengthened my rigor in empirical validation and system reliability. I also worked in the Market Intelligence area at Jacto Portáteis, building automations and data extraction pipelines in Python aimed at scaling up and removing operational bottlenecks.",
       "At Sinalterra, where I'm a co-founder and developer, I contributed directly to the containerization, production operation and evolution of the platform's cloud infrastructure — taking part from the initial architecture on AWS (EC2, RDS, Docker, Nginx, Celery and RabbitMQ) through the migration to Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage and Artifact Registry). There, I worked on configuring the edge and security layer with Cloudflare (reverse proxy, CDN and SSL termination) and developed automated unit and end-to-end integration test suites to validate geospatial pipelines with real data. I work daily with Linux, Docker, Python, C# (.NET), PostgreSQL and Flyway, connecting development, automation and secure operations.",
     ],
-    photoAlt: 'Portrait of Daniel Demico',
   },
   skills: {
     eyebrow: '02 — Skills',
     title: 'Tools & technologies',
-    subtitle: '[Placeholder — the stack you use every day.]',
-    groups: [
-      { name: 'Frontend', items: ['[Skill]', '[Skill]', '[Skill]', '[Skill]'] },
-      { name: 'Backend', items: ['[Skill]', '[Skill]', '[Skill]'] },
-      { name: 'Design & Tools', items: ['[Skill]', '[Skill]', '[Skill]'] },
-    ],
+    subtitle: 'Everything I use at work and in the projects below, grouped by area.',
+    /** Nome de cada grupo (a ordem e os itens ficam em src/config/skills.ts) */
+    groups: {
+      devops: 'DevOps & Cloud',
+      backend: 'Backend & APIs',
+      security: 'Security & Quality',
+      data: 'Data & Databases',
+      ai: 'AI & Computer Vision',
+      frontend: 'Frontend',
+    },
   },
   projects: {
     eyebrow: '03 — Projects',
@@ -120,20 +124,41 @@ export const en = {
   experience: {
     eyebrow: '04 — Experience',
     title: 'Where I have worked',
-    items: [
-      { period: '[Year] — Present', role: '[Role]', company: '[Company]', description: '[What you did there.]' },
-      { period: '[Year] — [Year]', role: '[Role]', company: '[Company]', description: '[What you did there.]' },
-    ],
+    /** Uma entrada por experiência (a ordem e a stack ficam em src/config/experience.ts) */
+    items: {
+      sinalterra: {
+        period: '[Year] — Present',
+        role: 'Developer',
+        company: 'Sinalterra',
+        description:
+          "Containerization, production operation and evolution of the platform's cloud infrastructure: from the initial architecture on AWS (EC2, RDS, Docker, Nginx, Celery and RabbitMQ) to the migration to Google Cloud (Cloud Run, Cloud SQL, Cloud Storage and Artifact Registry). I set up the edge and security layer with Cloudflare (reverse proxy, CDN and SSL termination) and wrote unit and end-to-end integration test suites that validate geospatial pipelines with real data.",
+      },
+      jacto: {
+        period: '2024 — 2025',
+        role: 'Market Intelligence Intern',
+        company: 'Jacto Portáteis',
+        description:
+          'Built Python automations and data extraction pipelines for the Market Intelligence team, aimed at gaining scale and removing operational bottlenecks.',
+      },
+    },
   },
   contact: {
     eyebrow: '05 — Contact',
-    title: "TESTE CI/CD 2",
-    body: '[Placeholder — an invitation to get in touch.]',
-    cta: 'Send an email',
+    title: "Let's build something together",
+    body: "If a problem has been keeping you up at night, it would be a pleasure to turn that headache into an elegant solution that simply works. Message me on WhatsApp and let's talk.",
+    cta: 'Message me on WhatsApp',
+    /** Mensagem que já aparece digitada ao abrir o WhatsApp. */
+    whatsappMessage: "Hi! I came across your portfolio and I'd like to talk.",
+  },
+  /** Nomes de tecnologia que se traduzem (os demais ficam no catálogo, src/config/tech.ts) */
+  tech: {
+    e2e: 'Unit & E2E tests',
+    reverseProxy: 'Reverse proxy & SSL',
+    edgeCdn: 'Edge CDN & DNS',
+    acid: 'ACID transactions',
   },
   footer: {
     rights: 'All rights reserved.',
-    made: 'Designed & built with care.',
   },
 }
 

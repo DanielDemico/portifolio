@@ -1,4 +1,5 @@
 import type { Dictionary } from '@/i18n/locales/en'
+import type { StackItem } from './tech'
 
 /**
  * Projetos do portfólio: tudo o que NÃO muda com o idioma (ano, stack, links, imagens).
@@ -41,7 +42,8 @@ export type ProjectMeta = {
   year: string
   /** Aparece nos destaques da página inicial */
   featured?: boolean
-  stack: string[]
+  /** Ids do catálogo (tech.ts); toda tecnologia usada aqui precisa estar em skills.ts */
+  stack: StackItem[]
   /** Repositório público (sem ele, mostramos "repositório privado") */
   repo?: string
   images: ProjectImage[]
@@ -62,8 +64,7 @@ export const projects: ProjectMeta[] = [
     slug: 'amencovision',
     year: '2026',
     featured: true,
-    stack: ['Python', 'YOLO11-seg', 'PyTorch', 'OpenCV', 'Flask', 'WebSocket', 'Docker', 'nginx', 'MediaMTX', 'Cloudflare Tunnel', 'pytest'],
-    repo: 'https://github.com/DanielDemico/amenco_vision_vc',
+    stack: ['python', ['yolo', 'YOLO11-seg'], 'pytorch', 'opencv', 'flask', 'websocket', 'docker', 'nginx', 'mediamtx', ['cloudflare', 'Cloudflare Tunnel'], 'pytest'],
     images: [
       img('amencovision', 'dashboard', 2880, 1800, TELA, 'screen'),
       img('amencovision', 'deteccao', 2160, 1350, TELA, 'screen'),
@@ -76,7 +77,7 @@ export const projects: ProjectMeta[] = [
     slug: 'vm-platform',
     year: '2026',
     featured: true,
-    stack: ['Go', 'Traefik', 'Docker', 'Cloudflare Tunnel', 'systemd', 'SQLite', 'GitHub Actions', 'Bash', 'Linux ARM'],
+    stack: ['go', 'traefik', 'docker', ['cloudflare', 'Cloudflare Tunnel'], 'systemd', 'sqlite', 'githubactions', 'bash', ['linux', 'Linux ARM']],
     images: [
       img('vm-platform', 'painel', 2880, 1800, TELA, 'screen'),
       img('vm-platform', 'trafego', 2880, 1800, TELA, 'screen'),
@@ -87,7 +88,7 @@ export const projects: ProjectMeta[] = [
     slug: 'fogo',
     year: '2026',
     featured: true,
-    stack: ['Python', 'FastAPI', 'LightGBM', 'scikit-learn', 'OR-Tools', 'H3', 'MQTT', 'PostgreSQL', 'React', 'deck.gl', 'MapLibre'],
+    stack: ['python', 'fastapi', 'lightgbm', 'scikitlearn', 'ortools', 'h3', 'mqtt', 'postgresql', 'react', 'deckgl', 'maplibre'],
     images: [
       img('fogo', 'argos', 2880, 1800, TELA, 'screen'),
       img('fogo', 'delfos', 2880, 1800, TELA, 'screen'),
@@ -99,7 +100,7 @@ export const projects: ProjectMeta[] = [
     slug: 'kiplanto',
     year: '2026',
     featured: true,
-    stack: ['Python', 'FastAPI', 'scikit-learn', 'pandas', 'Pydantic', 'SQLite', 'OpenRouter', 'React', 'TypeScript', 'Vite', 'pytest', 'GitHub Actions'],
+    stack: ['python', 'fastapi', 'scikitlearn', 'pandas', 'pydantic', 'sqlite', 'openrouter', 'react', 'typescript', 'vite', 'pytest', 'githubactions'],
     repo: 'https://github.com/AndreasTBerti/KiPlanto',
     images: [
       img('kiplanto', 'resultado', 2880, 1670, TELA, 'screen'),
@@ -112,7 +113,7 @@ export const projects: ProjectMeta[] = [
     slug: 'crypto-seer',
     year: '2025 — 2026',
     featured: true,
-    stack: ['Python', 'pandas', 'NumPy', 'Matplotlib', 'REST API', 'Docker', 'uv'],
+    stack: ['python', 'pandas', 'numpy', 'matplotlib', 'rest', 'docker', 'uv'],
     visual: 'chart',
     images: [img('crypto-seer', 'matplotlib', 1334, 675, [1200, 720], 'figure')],
   },
@@ -120,7 +121,7 @@ export const projects: ProjectMeta[] = [
     key: 'smartb100',
     slug: 'smartb100',
     year: '2025 — 2026',
-    stack: ['Python', 'FastAPI', 'Qdrant', 'Ollama', 'RAG', 'React', 'JWT', 'Docker', 'nginx'],
+    stack: ['python', 'fastapi', 'qdrant', 'ollama', 'rag', 'react', 'jwt', 'docker', 'nginx'],
     repo: 'https://github.com/DanielDemico/sb100_squad5',
     images: [],
   },
@@ -128,7 +129,7 @@ export const projects: ProjectMeta[] = [
     key: 'workoutOrganizer',
     slug: 'workout-organizer',
     year: '2026',
-    stack: ['C#', '.NET 10', 'EF Core', 'React 19', 'TypeScript', 'FastAPI', 'SQLite', 'JWT', 'Docker', 'nginx'],
+    stack: ['csharp', ['dotnet', '.NET 10'], 'efcore', ['react', 'React 19'], 'typescript', 'fastapi', 'sqlite', 'jwt', 'docker', 'nginx'],
     repo: 'https://github.com/DanielDemico/WorkoutOrganizer',
     images: [
       img('workout-organizer', 'treino', 1170, 2532, CELULAR, 'phone'),
@@ -140,7 +141,7 @@ export const projects: ProjectMeta[] = [
     key: 'dynamicqr',
     slug: 'dynamicqr',
     year: '2026',
-    stack: ['Go', 'chi', 'MongoDB', 'Docker', 'JavaScript'],
+    stack: ['go', 'chi', 'mongodb', 'docker', 'javascript'],
     repo: 'https://github.com/DanielDemico/dynamicQR',
     images: [img('dynamicqr', 'painel', 2880, 1290, TELA, 'screen')],
   },
