@@ -31,9 +31,14 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          # Mesma major do ambiente local (Node 24 / npm 11): o npm 10 recusa o lock gerado pelo npm 11
           node-version: 24
           cache: npm
+
+      # O package-lock.json muda de formato entre versões do npm (ex.: o npm 11.4 recusa o lock
+      # gerado pelo 11.6). Por isso o CI usa exatamente o npm de "packageManager" no package.json.
+      # Ao atualizar o npm na sua máquina, atualize esse campo também.
+      - name: Use the project's npm version
+        run: npm install -g "$(node -p "require('./package.json').packageManager")" && npm -v
 
       - name: Install dependencies
         run: npm ci
