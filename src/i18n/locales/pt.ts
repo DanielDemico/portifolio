@@ -121,7 +121,7 @@ export const pt: Dictionary = {
     title: 'Onde já trabalhei',
     items: {
       sinalterra: {
-        period: '[Ano] — Atual',
+        period: '2025 — Atual',
         role: 'Desenvolvedor',
         company: 'Sinalterra',
         description:
