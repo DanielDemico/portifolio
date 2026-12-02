@@ -75,7 +75,7 @@ Definidos em [src/styles/global.css](src/styles/global.css) como variáveis CSS.
 | `bg-accent` + `text-accent-contrast` | CTA lima |
 | `bg-brand-*` / `text-brand-*` | Cor fixa da marca, igual nos dois temas (use com cuidado) |
 
-Utilitários próprios: `container-page`, `text-gradient`. Classes do hero: `hero-title`, `particle`, `film-vignette`, `film-grain`. Classe do céu: `hero-sky`. Tokens do hero (mudam com o tema): `--hero-sky`, `--hero-haze`, `--hero-title-glow`, `--rock-{far,near}-{top,mid,base}`, `--rock-shine`, `--rock-rim`, `--rock-rim-end`, `--particle`, `--particle-glow`, `--vignette`, `--grain-opacity`. Para a variante escura, use `dark:` (ela segue o `data-theme`, não o sistema).
+Utilitários próprios: `container-page`, `text-gradient`, `text-outline` (número gigante dos estudos de caso). Token fixo `bg-paper`: fundo branco das figuras. Classes do hero: `hero-title`, `particle`, `film-vignette`, `film-grain`. Classe do céu: `hero-sky`. Tokens do hero (mudam com o tema): `--hero-sky`, `--hero-haze`, `--hero-title-glow`, `--rock-{far,near}-{top,mid,base}`, `--rock-shine`, `--rock-rim`, `--rock-rim-end`, `--particle`, `--particle-glow`, `--vignette`, `--grain-opacity`. Para a variante escura, use `dark:` (ela segue o `data-theme`, não o sistema).
 
 ## 4. A Intro
 
@@ -122,18 +122,27 @@ Arquivos em [src/components/hero/](src/components/hero/).
 - **lucide-react** para ícones (sem ícones de marca: GitHub e LinkedIn entram como texto ou SVG próprio)
 
 ```
+index.html                  # página inicial
+projects/index.html         # página de projetos (/projects/)
+public/img/projects/<slug>/ # prints dos projetos em WebP (<nome>-<largura>.webp)
 src/
+  main.tsx | projects.tsx   # entradas das duas páginas (as duas usam lib/mount.tsx)
   config/site.ts            # nome, links, e-mail, ordem das seções, duração da intro
+  config/projects.ts        # projetos: ordem, destaques, ano, stack, repositório, imagens
+  data/crypto-backtest.json # dados reais do backtest usados no gráfico do Vidente Cripto
+  lib/mount.tsx             # monta uma página com tema, idioma e MotionConfig
   i18n/
-    I18nProvider.tsx        # contexto + useI18n()
+    I18nProvider.tsx        # contexto + useI18n() (+ título/descrição por página)
     locales/en.ts | pt.ts   # TODOS os textos
+    locales/work.en.ts | work.pt.ts  # textos de cada projeto (entram em en/pt como `work`)
   theme/ThemeProvider.tsx   # contexto + useTheme()
   styles/global.css         # tokens, tema escuro, base, utilitários
   components/
     intro/                  # Intro + BrandMark (única ocorrência da logo)
-    layout/Navbar.tsx       # cabeçalho, menu mobile, controles de idioma e tema
+    layout/Navbar.tsx       # cabeçalho, menu mobile, controles de idioma e tema (page="home" | "projects")
     hero/                   # Hero cinematográfico: Hero, MoonBackdrop (WebGL estático), Atmosphere
-    sections/               # seções (About, Skills, Projects, Experience, Contact, Footer)
+    sections/               # seções (About, Skills, Experience, Contact, Footer)
+    projects/               # destaques da home, página de projetos, estudo de caso, gráfico, diagrama
     ui/                     # primitivos: Reveal, SectionHeading, SpotlightCard, ButtonLink, Controls
 ```
 
@@ -156,6 +165,24 @@ npm run preview    # serve o build
 - **Desempenho:** imagens em WebP/AVIF, com `loading="lazy"` e `width`/`height` definidos. Nada de bibliotecas pesadas sem motivo.
 - **Comentários e documentação** em português. Nomes de código em inglês.
 
-## 8. Placeholders atuais
+## 8. Projetos (home e /projects/)
 
-Ainda precisam de conteúdo real (dono do projeto): nome de exibição, cargo, tagline, e-mail e redes (`site.ts`), parágrafos da história no "Sobre" (sem números ou estatísticas: o portfólio é de nível júnior), foto em resolução maior, habilidades, projetos (com imagens e links), experiências e textos de contato.
+São duas páginas (Vite multi-page, `build.rolldownOptions.input` em `vite.config.ts`):
+
+- **Home, seção `#projects`** ([FeaturedProjects.tsx](src/components/projects/FeaturedProjects.tsx)): o primeiro projeto com `featured` vira o card grande (projeto principal) e os outros destaques ficam em 2×2. Cada card leva a `/projects/#<slug>`.
+- **`/projects/`** ([ProjectsPage.tsx](src/components/projects/ProjectsPage.tsx)): o topo e uma **grade** com todos os projetos ([ProjectCard.tsx](src/components/projects/ProjectCard.tsx), o mesmo card da home). Clicar num card troca a visão, na própria página, para o **estudo de caso** daquele projeto em `/projects/#<slug>` ([CaseStudy.tsx](src/components/projects/CaseStudy.tsx)): visual principal, visão geral, stack, arquitetura, decisões técnicas, números, telas e aprendizados, com "Todos os projetos", a posição ("3 de 7") e anterior/próximo. Não é uma lista de todos um seguido do outro: a pessoa escolhe qual ver. Cada troca entra no histórico (o "voltar" do navegador volta à grade, no card de origem) e a página controla a rolagem (`history.scrollRestoration = 'manual'`). Não tem a intro.
+- O nginx padrão serve `dist/projects/index.html` em `/projects/`. **Sempre linke com a barra final** (`PROJECTS_PAGE`), senão o nginx redireciona antes.
+
+### Adicionar ou editar um projeto
+
+1. Textos em [work.en.ts](src/i18n/locales/work.en.ts) e [work.pt.ts](src/i18n/locales/work.pt.ts), na mesma chave (o formato é o tipo `ProjectText`).
+2. Metadados em [projects.ts](src/config/projects.ts): `key`, `slug` (âncora e pasta das imagens), ano, `featured`, `stack`, `repo` (só se o repositório for público) e `images`. A ordem do array é a ordem do site: do mais importante para o menos.
+3. Imagens em `public/img/projects/<slug>/<id>-<largura>.webp`, uma por largura listada em `widths` (o componente monta o `srcset`). `w`/`h` são as dimensões originais, para não haver salto de layout. Tipos: `screen` (ganha moldura de janela), `figure` (fundo `paper`), `portrait` (quadro 9:16 de vídeo) e `phone` (moldura de celular). O alt e a legenda de cada imagem ficam em `images.<id>` nos textos.
+4. Arquitetura (`flow`): até 6 etapas, para caber numa linha no desktop. Sem nenhum print, a arquitetura vira o visual principal do estudo de caso.
+5. Capa do card ([parts.tsx](src/components/projects/parts.tsx)): o primeiro print, recortado no topo; prints de celular viram três aparelhos lado a lado; sem nenhum print, uma capa com as etapas da arquitetura. `visual: 'chart'` troca tudo pelo gráfico em SVG do backtest ([CryptoChart.tsx](src/components/projects/CryptoChart.tsx), dados em `src/data/`).
+
+**Números só com origem:** métricas vêm do código, dos READMEs ou de uma execução real, e o `metricsNote` diz de onde vieram (por exemplo, "dados simulados"). Prints de demonstração devem dizer isso na legenda.
+
+## 9. Placeholders atuais
+
+Ainda precisam de conteúdo real (dono do projeto): nome de exibição, cargo, tagline, e-mail e redes (`site.ts`), parágrafos da história no "Sobre" (sem números ou estatísticas: o portfólio é de nível júnior), foto em resolução maior, habilidades, experiências e textos de contato. Nos projetos, vale o dono revisar o papel e o contexto de cada um (cliente, equipe, evento), que foram escritos a partir do código e dos READMEs.

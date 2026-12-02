@@ -2,16 +2,22 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useI18n } from '@/i18n/I18nProvider'
-import { sections, site } from '@/config/site'
+import { sections, site, type SectionId } from '@/config/site'
+import { PROJECTS_PAGE } from '@/config/projects'
 import { LanguageToggle, ThemeToggle } from '@/components/ui/Controls'
 
 /**
  * Cabeçalho fixo. Fica "vidro fosco" ao rolar.
  * Idioma e tema ficam SEMPRE visíveis (também no mobile) — trocar deve ser fácil.
+ *
+ * `play`: a intro começou a sair → o cabeçalho entra da direita, no mesmo sentido da cortina.
+ * `page`: na página de projetos os links apontam para as seções da home (/#id) e "Projetos" é a página atual.
  */
-/** `play`: a intro começou a sair → o cabeçalho entra da direita, no mesmo sentido da cortina. */
-export function Navbar({ play = true }: { play?: boolean }) {
+export function Navbar({ play = true, page = 'home' }: { play?: boolean; page?: 'home' | 'projects' }) {
   const { t } = useI18n()
+  const onProjects = page === 'projects'
+  const hrefOf = (id: SectionId) => (onProjects ? (id === 'projects' ? PROJECTS_PAGE : `/#${id}`) : `#${id}`)
+  const isCurrent = (id: SectionId) => onProjects && id === 'projects'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { scrollY, scrollYProgress } = useScroll()
@@ -54,8 +60,8 @@ export function Navbar({ play = true }: { play?: boolean }) {
           className="container-page flex h-16 items-center justify-between gap-3 sm:h-20"
         >
           <a
-            href="#top"
-            aria-label={t.nav.home}
+            href={onProjects ? '/' : '#top'}
+            aria-label={onProjects ? t.nav.homePage : t.nav.home}
             className="group flex items-center gap-2 font-display text-lg font-bold tracking-wide text-fg"
           >
             <span className="grid size-9 place-items-center rounded-xl bg-primary text-sm text-primary-contrast transition-transform group-hover:rotate-[-8deg]">
@@ -68,8 +74,9 @@ export function Navbar({ play = true }: { play?: boolean }) {
             {sections.map((id) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
-                  className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-fg lg:px-4"
+                  href={hrefOf(id)}
+                  aria-current={isCurrent(id) ? 'page' : undefined}
+                  className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-fg aria-[current=page]:bg-surface aria-[current=page]:text-fg lg:px-4"
                 >
                   {t.nav[id]}
                 </a>
@@ -116,9 +123,10 @@ export function Navbar({ play = true }: { play?: boolean }) {
                   transition={{ delay: 0.04 * i }}
                 >
                   <a
-                    href={`#${id}`}
+                    href={hrefOf(id)}
+                    aria-current={isCurrent(id) ? 'page' : undefined}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 border-b border-border py-4 font-display text-3xl font-bold text-fg"
+                    className="flex items-baseline gap-4 border-b border-border py-4 font-display text-3xl font-bold text-fg aria-[current=page]:text-primary"
                   >
                     <span className="font-mono text-xs text-primary">0{i + 1}</span>
                     {t.nav[id]}

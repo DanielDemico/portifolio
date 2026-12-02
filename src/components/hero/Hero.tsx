@@ -218,8 +218,8 @@ export function Hero({ play }: { play: boolean }) {
           initial={{ opacity: 0, x: DEPTH.text * 0.8 }}
           animate={play ? { opacity: 1, x: 0 } : undefined}
           transition={{ duration: 2.1, ease: CINE, delay: 0.4 }}
-          className="mt-5 font-mono text-[11px] uppercase tracking-[0.55em] text-muted sm:text-sm"
-          style={{ marginRight: '-0.55em' }}
+          // margem negativa compensa o tracking da última letra
+          className="mt-5 -mr-[0.3em] text-balance font-mono text-[11px] uppercase leading-loose tracking-[0.3em] text-muted sm:-mr-[0.55em] sm:text-sm sm:leading-loose sm:tracking-[0.55em]"
         >
           {/* 0.35em = 0.9em (tracking inicial antigo) - 0.55em (final) */}
           <Spread text={t.hero.role} spread={0.35} play={play} transition={{ duration: 2.1, ease: CINE, delay: 0.4 }} />

@@ -1,4 +1,5 @@
 import type { Dictionary } from './en'
+import { workPt } from './work.pt'
 
 /** Dicionário em PORTUGUÊS — mesmo formato do en.ts. */
 export const pt: Dictionary = {
@@ -18,6 +19,7 @@ export const pt: Dictionary = {
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     home: 'Voltar ao topo',
+    homePage: 'Página inicial',
   },
   controls: {
     theme: 'Tema',
@@ -28,17 +30,17 @@ export const pt: Dictionary = {
     toEn: 'Switch to English',
   },
   hero: {
-    role: '[SEU CARGO]',
-    tagline: '[Duas ou três linhas sobre o que você constrói, como trabalha e por que importa. Seja breve.]',
+    role: 'Desenvolvedor Backend, se especializando em DevOps e Segurança',
+    tagline: 'Estruturo ambientes conteinerizados em nuvem (GCP e AWS), configuro camadas de borda e desenvolvo automações e testes ponta a ponta para manter aplicações seguras, enxutas e resilientes em produção.',
     ctaPrimary: 'Ver meu trabalho',
-    location: '[Cidade] — [País]',
+    location: 'Tupã - Brasil',
   },
   about: {
     eyebrow: '01 — Sobre',
     title: 'Um pouco sobre mim',
     paragraphs: [
-      '[Placeholder — como você entrou na tecnologia: onde começou, o que despertou sua curiosidade.]',
-      '[Placeholder — o que você está estudando ou construindo agora e aonde quer chegar.]',
+      'Sou Daniel Demico, profissional de tecnologia formado em Big Data no Agronegócio pela FATEC Shunji Nishimura, com foco em DevOps, infraestrutura em nuvem e segurança de aplicações. Minha base combina engenharia de software, automação e pesquisa aplicada: fui bolsista de iniciação científica pela FAPESP (Projeto SB100), onde atuei no desenvolvimento de arquiteturas RAG com controle de alucinação em LLMs, experiência que consolidou meu rigor em validação empírica e confiabilidade de sistemas. Também passei pela área de Inteligência de Mercado da Jacto Portáteis, construindo automações e pipelines de extração de dados em Python voltados para ganho de escala e eliminação de gargalos operacionais.',
+      'Na Sinalterra, onde sou cofundador e desenvolvedor, colaborei diretamente na conteinerização, na operação em produção e na evolução da infraestrutura em nuvem da plataforma — participando desde a arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) até a migração para o Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). Nesse ambiente, atuei na configuração da camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e desenvolvi suítes automatizadas de testes unitários e de integração ponta a ponta para validar pipelines geoespaciais com dados reais. Trabalho diariamente com Linux, Docker, Python, C# (.NET), PostgreSQL e Flyway, conectando desenvolvimento, automação e operação segura.',
     ],
     photoAlt: 'Foto de Daniel Demico',
   },
@@ -47,23 +49,72 @@ export const pt: Dictionary = {
     title: 'Ferramentas e tecnologias',
     subtitle: '[Placeholder — a stack que você usa no dia a dia.]',
     groups: [
-      { name: 'Frontend', items: ['[Skill]', '[Skill]', '[Skill]', '[Skill]'] },
-      { name: 'Backend', items: ['[Skill]', '[Skill]', '[Skill]'] },
-      { name: 'Design e Ferramentas', items: ['[Skill]', '[Skill]', '[Skill]'] },
+      { name: 'DevOps & Cloud', items: ['Docker', 'Linux', 'GCP', 'AWS', 'Nginx', 'Cloudflare', 'Flyway'] },
+      { name: 'Backend & Dados', items: ['Python', 'C# (.NET)', 'FastAPI / Django', 'PostgreSQL / PostGIS', 'SQL Server', 'RabbitMQ'] },
+      { name: 'Segurança & Qualidade', items: ['Pytest (Unitário e E2E)', 'Proxy Reverso & SSL', 'Edge CDN & DNS', 'Transações ACID'] },
+      { name: 'Frontend & Ferramentas', items: ['TypeScript', 'React / Next.js', 'Git / GitHub', 'Docker Compose'] },
     ],
   },
   projects: {
     eyebrow: '03 — Projetos',
     title: 'Trabalhos selecionados',
-    subtitle: '[Placeholder — alguns projetos dos quais você se orgulha.]',
-    viewProject: 'Ver projeto',
+    subtitle:
+      'Sistemas que projetei, construí e coloquei para rodar: da visão computacional em tempo real à infraestrutura onde este site roda.',
+    flagship: 'Projeto principal',
+    details: 'Detalhes técnicos',
     viewCode: 'Código-fonte',
-    items: [
-      { title: '[Nome do projeto]', description: '[O que é, seu papel e o resultado.]', tags: ['[Tag]', '[Tag]'] },
-      { title: '[Nome do projeto]', description: '[O que é, seu papel e o resultado.]', tags: ['[Tag]', '[Tag]'] },
-      { title: '[Nome do projeto]', description: '[O que é, seu papel e o resultado.]', tags: ['[Tag]', '[Tag]'] },
-    ],
+    allProjects: 'Todos os projetos, em detalhes técnicos',
   },
+  projectsPage: {
+    meta: {
+      title: 'Projetos · Portfólio',
+      description: 'Estudos de caso técnicos: o que cada projeto faz, como foi construído e as decisões por trás dele.',
+    },
+    eyebrow: 'Projetos — notas técnicas',
+    title: 'Por dentro',
+    intro:
+      'Escolha um projeto para ver o que ele faz, como foi construído e as decisões por trás dele. Os prints foram tirados rodando cada um.',
+    count: 'projetos',
+    gridTitle: 'Todos os projetos',
+    labels: {
+      year: 'Ano',
+      role: 'Meu papel',
+      status: 'Situação',
+      stack: 'Stack',
+      overview: 'Visão geral',
+      architecture: 'Arquitetura',
+      decisions: 'Decisões técnicas',
+      numbers: 'Em números',
+      screens: 'Telas',
+      lessons: 'O que aprendi',
+      code: 'Código-fonte',
+      privateRepo: 'Repositório privado',
+      allProjects: 'Todos os projetos',
+      previous: 'Anterior',
+      next: 'Próximo',
+      position: '{n} de {total}',
+      enlarge: 'Ampliar imagem',
+      close: 'Fechar',
+    },
+    chart: {
+      title: 'Backtest com dados reais',
+      price: 'Fechamento BTC-BRL',
+      ema200: 'EMA 200',
+      buy: 'Compra',
+      sell: 'Venda (+20%)',
+      open: 'Posição aberta',
+      unit: 'R$ mil',
+      value: 'R$ {v} mil',
+      source: 'Fonte: API pública do Mercado Bitcoin · candles de 15 minutos',
+      aria: 'Gráfico de linha do preço do bitcoin em reais de dezembro de 2023 a dezembro de 2026, com 5 compras e 4 vendas marcadas. A última posição segue aberta abaixo do preço de entrada.',
+    },
+    end: {
+      title: 'Quer conversar sobre algum deles?',
+      body: 'Posso mostrar o código, as escolhas que fiz e o que eu faria diferente.',
+      home: 'Voltar ao início',
+    },
+  },
+  work: workPt,
   experience: {
     eyebrow: '04 — Experiência',
     title: 'Onde já trabalhei',

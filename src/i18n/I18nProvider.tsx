@@ -23,15 +23,19 @@ function initialLang(): Lang {
   return saved === 'pt' || saved === 'en' ? saved : DEFAULT_LANG
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
+/** Título e descrição da página atual (cada página HTML escolhe os seus). */
+export type MetaSelector = (t: Dictionary) => { title: string; description: string }
+const homeMeta: MetaSelector = (t) => t.meta
+
+export function I18nProvider({ children, meta = homeMeta }: { children: ReactNode; meta?: MetaSelector }) {
   const [lang, setLangState] = useState<Lang>(initialLang)
 
   useEffect(() => {
-    const t = dictionaries[lang]
+    const m = meta(dictionaries[lang])
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
-    document.title = t.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-  }, [lang])
+    document.title = m.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', m.description)
+  }, [lang, meta])
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next)

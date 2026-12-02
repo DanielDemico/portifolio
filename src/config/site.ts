@@ -5,10 +5,10 @@
 export const site = {
   name: 'Daniel Demico', // TODO: confirmar nome de exibição
   initials: 'DD',
-  email: '[YOUR EMAIL]',
+  email: 'ddemico3@gmail.com',
   socials: {
-    github: 'https://github.com/[YOUR-USER]',
-    linkedin: 'https://www.linkedin.com/in/[YOUR-USER]',
+    github: 'https://github.com/DanielDemico',
+    linkedin: 'https://www.linkedin.com/in/danielcezarchiaveri/',
   },
   /** Duração total aproximada da intro (ms). Ajuste aqui. */
   introDurationMs: 3200,

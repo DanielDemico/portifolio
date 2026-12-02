@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react'
 import { Intro } from '@/components/intro/Intro'
 import { Navbar } from '@/components/layout/Navbar'
 import { Hero } from '@/components/hero/Hero'
-import { About, Contact, Experience, Footer, Marquee, Projects, Skills } from '@/components/sections/Sections'
+import { About, Contact, Experience, Footer, Marquee, Skills } from '@/components/sections/Sections'
+import { FeaturedProjects } from '@/components/projects/FeaturedProjects'
 
 export default function App() {
   // revealing: a cortina da intro começou a sair → o site entra no MESMO sentido (da direita p/ esquerda)
@@ -22,7 +23,7 @@ export default function App() {
         <Marquee />
         <About />
         <Skills />
-        <Projects />
+        <FeaturedProjects />
         <Experience />
         <Contact />
       </main>

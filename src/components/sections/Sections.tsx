@@ -1,4 +1,4 @@
-import { ArrowUpRight, Code, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { useI18n } from '@/i18n/I18nProvider'
 import { site } from '@/config/site'
 import { ButtonLink, Reveal, SectionHeading, SpotlightCard } from '@/components/ui/primitives'
@@ -91,49 +91,8 @@ export function Skills() {
 }
 
 /* ---------------------------------- Projects --------------------------------- */
-export function Projects() {
-  const { t } = useI18n()
-  return (
-    <section id="projects" className="container-page py-20 sm:py-28">
-      <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {t.projects.items.map((p, i) => (
-          <Reveal key={i} delay={i * 0.08} className={i === 0 ? 'md:col-span-2 lg:col-span-2' : ''}>
-            <SpotlightCard className="flex h-full flex-col">
-              {/* Placeholder de imagem do projeto */}
-              <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-surface">
-                <div
-                  className="absolute -bottom-1/3 left-1/2 size-2/3 -translate-x-1/2 rounded-full transition-transform duration-500 group-hover:scale-125"
-                  style={{ background: 'radial-gradient(circle, var(--glow), transparent 70%)' }}
-                />
-                <span className="absolute inset-0 grid place-items-center font-mono text-xs text-subtle">[PROJECT IMAGE]</span>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-bold text-fg">{p.title}</h3>
-                <p className="mt-2 flex-1 text-muted">{p.description}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {p.tags.map((tag, j) => (
-                    <li key={j} className="rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[11px] text-primary">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
-                  <a href="#" className="inline-flex min-h-11 items-center gap-1 text-fg hover:text-primary">
-                    {t.projects.viewProject} <ArrowUpRight size={16} />
-                  </a>
-                  <a href="#" className="inline-flex min-h-11 items-center gap-1 text-muted hover:text-primary">
-                    <Code size={16} /> {t.projects.viewCode}
-                  </a>
-                </div>
-              </div>
-            </SpotlightCard>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  )
-}
+// A seção de projetos da home virou src/components/projects/FeaturedProjects.tsx
+// (destaques) e a página /projects/ (detalhes técnicos).
 
 /* --------------------------------- Experience -------------------------------- */
 export function Experience() {
