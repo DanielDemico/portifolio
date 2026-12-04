@@ -24,8 +24,9 @@
   --surface: #efeafa;
   --border: #e6e0f5;
   --text: #0f0b1a;
-  --text-muted: #564a78;
-  --text-subtle: #6f659a;
+  /* Contraste: muted ≥ 6,3:1 e subtle ≥ 4,5:1 até sobre os lilases do hero */
+  --text-muted: #4b3f6e;
+  --text-subtle: #5e5486;
   --primary: #6d28d9;
   --primary-strong: #2e1065;
   --primary-contrast: #ffffff;
@@ -52,6 +53,10 @@
   --rock-rim: #6d28d9;
   --rock-rim-end: #6d28d9;
   --hero-title-glow: 0 0 32px rgb(109 40 217 / 0.16);
+  /* Textos menores do hero (cargo, frase, rodapé da cena): mais escuros e com um halo da cor do
+     céu, para não se perderem sobre a textura clara da lua */
+  --hero-text: #2e2450;
+  --hero-text-halo: 0 0 14px rgb(247 245 251 / 0.95), 0 0 3px rgb(247 245 251 / 0.9);
   --particle: #8b5cf6;
   --particle-glow: rgb(139 92 246 / 0.3);
 
@@ -92,6 +97,8 @@
   --rock-rim: #c4b5fd;
   --rock-rim-end: #8b5cf6;
   --hero-title-glow: 0 0 28px rgb(139 92 246 / 0.32), 0 0 1px rgb(247 245 251 / 0.3);
+  --hero-text: #b9aedc;
+  --hero-text-halo: none;
   --particle: #c4b5fd;
   --particle-glow: rgb(139 92 246 / 0.8);
 
@@ -268,6 +275,12 @@ dialog.lightbox::backdrop {
 /* Marquee em CSS puro: roda no compositor, sem JavaScript a cada quadro */
 @keyframes marquee {
   to { transform: translateX(-50%); }
+}
+
+/* Textos menores do hero: cor e halo vêm dos tokens --hero-text* (mudam com o tema) */
+.hero-copy {
+  color: var(--hero-text);
+  text-shadow: var(--hero-text-halo);
 }
 
 /* Título do hero: brilho roxo suave, estilo "título de filme" (mais discreto no claro) */

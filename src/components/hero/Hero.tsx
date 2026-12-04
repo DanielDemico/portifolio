@@ -219,14 +219,14 @@ export function Hero({ play }: { play: boolean }) {
           animate={play ? { opacity: 1, x: 0 } : undefined}
           transition={{ duration: 2.1, ease: CINE, delay: 0.4 }}
           // margem negativa compensa o tracking da última letra
-          className="mt-5 -mr-[0.3em] text-balance font-mono text-[11px] uppercase leading-loose tracking-[0.3em] text-muted sm:-mr-[0.55em] sm:text-sm sm:leading-loose sm:tracking-[0.55em]"
+          className="mt-5 -mr-[0.3em] text-balance font-mono text-[11px] uppercase leading-loose tracking-[0.3em] hero-copy font-medium dark:font-normal sm:-mr-[0.55em] sm:text-sm sm:leading-loose sm:tracking-[0.55em]"
         >
           {/* 0.35em = 0.9em (tracking inicial antigo) - 0.55em (final) */}
           <Spread text={t.hero.role} spread={0.35} play={play} transition={{ duration: 2.1, ease: CINE, delay: 0.4 }} />
         </motion.p>
 
         <div className="mt-12 flex w-full max-w-md flex-col items-center text-center sm:mt-14 sm:max-w-xl">
-          <motion.p {...show(0.6)} className="font-mono text-xs leading-relaxed text-muted sm:text-[13px]">
+          <motion.p {...show(0.6)} className="hero-copy font-mono text-xs font-medium leading-relaxed dark:font-normal sm:text-[13px]">
             {t.hero.tagline}
           </motion.p>
           <motion.a
@@ -243,7 +243,7 @@ export function Hero({ play }: { play: boolean }) {
       {/* ---------- Rodapé da cena ---------- */}
       <motion.div
         {...enter(DEPTH.ui, 0.9, 1.8)}
-        className="container-page absolute inset-x-0 bottom-0 z-10 flex items-center justify-between pb-[max(1.5rem,env(safe-area-inset-bottom))] font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
+        className="container-page absolute inset-x-0 bottom-0 z-10 flex items-center justify-between pb-[max(1.5rem,env(safe-area-inset-bottom))] hero-copy font-mono text-[11px] font-medium uppercase tracking-[0.2em] dark:font-normal"
       >
         <nav aria-label="Social" className="-ml-3 flex items-center">
           {[
@@ -257,7 +257,7 @@ export function Hero({ play }: { play: boolean }) {
               aria-label={s.label}
               title={s.label}
               {...(s.external && { target: '_blank', rel: 'noreferrer noopener' })}
-              className="grid size-11 place-items-center rounded-full transition-[color,transform] duration-300 hover:-translate-y-0.5 hover:text-accent"
+              className="grid size-11 place-items-center rounded-full transition-[color,transform] duration-300 hover:-translate-y-0.5 hover:text-primary dark:hover:text-accent"
             >
               {s.icon}
             </a>

@@ -35,22 +35,22 @@ export const en = {
   hero: {
     role: 'Backend Developer, specializing in DevOps and Security',
     tagline:
-      'I set up containerized cloud environments (GCP and AWS), configure edge layers and build automations and end-to-end tests to keep applications secure, lean and resilient in production.',
-    ctaPrimary: 'See my work',
+      'Containerized cloud environments (GCP and AWS), edge layer configuration, automation and end-to-end testing to keep applications secure, lean and resilient in production.',
+    ctaPrimary: 'See projects',
     location: 'Tupã - Brazil',
   },
   about: {
     eyebrow: '01 — About',
-    title: 'A little about me',
+    title: 'Professional profile',
     paragraphs: [
-      "I'm Daniel Demico, a technology professional with a degree in Big Data in Agribusiness from FATEC Shunji Nishimura, focused on DevOps, cloud infrastructure and application security. My background combines software engineering, automation and applied research: I held a FAPESP undergraduate research fellowship (SB100 Project), where I worked on RAG architectures with hallucination control for LLMs, an experience that strengthened my rigor in empirical validation and system reliability. I also worked in the Market Intelligence area at Jacto Portáteis, building automations and data extraction pipelines in Python aimed at scaling up and removing operational bottlenecks.",
-      "At Sinalterra, where I'm a co-founder and developer, I contributed directly to the containerization, production operation and evolution of the platform's cloud infrastructure — taking part from the initial architecture on AWS (EC2, RDS, Docker, Nginx, Celery and RabbitMQ) through the migration to Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage and Artifact Registry). There, I worked on configuring the edge and security layer with Cloudflare (reverse proxy, CDN and SSL termination) and developed automated unit and end-to-end integration test suites to validate geospatial pipelines with real data. I work daily with Linux, Docker, Python, C# (.NET), PostgreSQL and Flyway, connecting development, automation and secure operations.",
+      'Technology professional with a degree in Big Data in Agribusiness from FATEC Shunji Nishimura, focused on DevOps, cloud infrastructure and application security. A background that combines software engineering, automation and applied research: as a volunteer undergraduate researcher on the SB100 Project (FAPESP), worked on RAG architectures with hallucination control for LLMs, an experience that built rigor in empirical validation and system reliability. In the Market Intelligence area at Jacto Portáteis, built Python automations and data extraction pipelines aimed at gaining scale and removing operational bottlenecks.',
+      "At Sinalterra, as co-founder and developer: containerization, production operation and evolution of the platform's cloud infrastructure, from the initial architecture on AWS (EC2, RDS, Docker, Nginx, Celery and RabbitMQ) to the migration to Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage and Artifact Registry). Responsible for the edge and security layer with Cloudflare (reverse proxy, CDN and SSL termination) and for the automated unit and end-to-end integration test suites that validate geospatial pipelines with real data. Day-to-day stack: Linux, Docker, Python, C# (.NET), PostgreSQL and Flyway, connecting development, automation and secure operations.",
     ],
   },
   skills: {
     eyebrow: '02 — Skills',
     title: 'Tools & technologies',
-    subtitle: 'Everything I use at work and in the projects below, grouped by area.',
+    subtitle: 'Technologies used at work and in the projects below, grouped by area.',
     /** Nome de cada grupo (a ordem e os itens ficam em src/config/skills.ts) */
     groups: {
       devops: 'DevOps & Cloud',
@@ -65,7 +65,7 @@ export const en = {
     eyebrow: '03 — Projects',
     title: 'Selected work',
     subtitle:
-      'Systems I designed, built and put to work: from real-time computer vision to the infrastructure this site runs on.',
+      'Systems designed, built and put into production: from real-time computer vision to the infrastructure this site runs on.',
     flagship: 'Flagship project',
     details: 'Technical details',
     viewCode: 'Source code',
@@ -84,7 +84,7 @@ export const en = {
     gridTitle: 'All projects',
     labels: {
       year: 'Year',
-      role: 'My role',
+      role: 'Role',
       status: 'Status',
       stack: 'Stack',
       overview: 'Overview',
@@ -92,7 +92,7 @@ export const en = {
       decisions: 'Technical decisions',
       numbers: 'In numbers',
       screens: 'Screens',
-      lessons: 'What I learned',
+      lessons: 'Key learnings',
       code: 'Source code',
       privateRepo: 'Private repository',
       allProjects: 'All projects',
@@ -116,14 +116,14 @@ export const en = {
     },
     end: {
       title: 'Want to talk about one of these?',
-      body: 'I can walk through the code, the trade-offs and what I would do differently.',
+      body: 'The code, the technical decisions and possible improvements of each project can be walked through in detail.',
       home: 'Back to home',
     },
   },
   work: workEn,
   experience: {
     eyebrow: '04 — Experience',
-    title: 'Where I have worked',
+    title: 'Professional experience',
     /** Uma entrada por experiência (a ordem e a stack ficam em src/config/experience.ts) */
     items: {
       sinalterra: {
@@ -131,22 +131,22 @@ export const en = {
         role: 'Developer',
         company: 'Sinalterra',
         description:
-          "Containerization, production operation and evolution of the platform's cloud infrastructure: from the initial architecture on AWS (EC2, RDS, Docker, Nginx, Celery and RabbitMQ) to the migration to Google Cloud (Cloud Run, Cloud SQL, Cloud Storage and Artifact Registry). I set up the edge and security layer with Cloudflare (reverse proxy, CDN and SSL termination) and wrote unit and end-to-end integration test suites that validate geospatial pipelines with real data.",
+          "Containerization, production operation and evolution of the platform's cloud infrastructure: from the initial architecture on AWS (EC2, RDS, Docker, Nginx, Celery and RabbitMQ) to the migration to Google Cloud (Cloud Run, Cloud SQL, Cloud Storage and Artifact Registry). Setup of the edge and security layer with Cloudflare (reverse proxy, CDN and SSL termination) and development of unit and end-to-end integration test suites that validate geospatial pipelines with real data.",
       },
       jacto: {
         period: '2024 — 2025',
         role: 'Market Intelligence Intern',
         company: 'Jacto Portáteis',
         description:
-          'Built Python automations and data extraction pipelines for the Market Intelligence team, aimed at gaining scale and removing operational bottlenecks.',
+          'Python automations and data extraction pipelines for the Market Intelligence team, aimed at gaining scale and removing operational bottlenecks.',
       },
     },
   },
   contact: {
     eyebrow: '05 — Contact',
-    title: "Let's build something together",
-    body: "If a problem has been keeping you up at night, it would be a pleasure to turn that headache into an elegant solution that simply works. Message me on WhatsApp and let's talk.",
-    cta: 'Message me on WhatsApp',
+    title: 'Have a project in mind?',
+    body: 'Problems that keep you up at night deserve elegant solutions that simply work. It would be a pleasure to help turn that headache into results. Get in touch on WhatsApp.',
+    cta: 'Contact on WhatsApp',
     /** Mensagem que já aparece digitada ao abrir o WhatsApp. */
     whatsappMessage: "Hi! I came across your portfolio and I'd like to talk.",
   },

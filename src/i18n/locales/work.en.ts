@@ -102,7 +102,7 @@ export const workEn = {
     role: 'Architecture, Go admin panel, scripts and CI/CD',
     status: 'In production: this site runs on it',
     overview: [
-      'The VM had loose containers, each on its own port, logs growing without limits and no view of what was happening inside. I turned that into a lab and reorganized everything as if it were production, on a 1-vCPU ARM machine, at no cost.',
+      'The VM had loose containers, each on its own port, logs growing without limits and no view of what was happening inside. That became a lab, reorganized as if it were production, on a 1-vCPU ARM machine, at no cost.',
       'Traffic follows one path: Cloudflare (TLS, DDoS protection, WAF), then an outbound Cloudflare Tunnel opened from inside the VM, then Traefik listening only on 127.0.0.1, then each system. The VM IP is not in DNS and no web port is open to the internet. Publishing a new container takes four labels.',
     ],
     flow: [
@@ -162,12 +162,12 @@ export const workEn = {
     title: 'F.O.G.O.',
     category: 'Smart city · Machine learning · IoT',
     summary:
-      'An operations center for the city of Marília (SP) that perceives, predicts and recommends. It runs on a digital twin I built from real open data, because the challenge came with no data.',
+      'An operations center for the city of Marília (SP) that perceives, predicts and recommends. It runs on a digital twin built from real open data, because the challenge came with no data.',
     role: 'Whole system: simulation, backend, ML models and interface',
     status: 'Built for a challenge',
     overview: [
       'F.O.G.O. has four modules. FORJA is the inventory, with equipment types created without code, a state machine and service orders. ARGOS is the live map, with alerts grouped by probable cause and dispatch. DELFOS holds seven prediction and recommendation modules. EPIMETEU checks every prediction against what actually happened.',
-      'There was no data, so I built the city: 5,500 streets and 469 points of interest from OpenStreetMap, 155 neighborhoods derived from ViaCEP, 400 days of hourly weather from Open-Meteo, and holidays. On top of that, a generator places 907 devices of 15 types and 130 agents and simulates 12 months, about 55,000 incidents, with patterns the models never see.',
+      'There was no data, so the city was built from scratch: 5,500 streets and 469 points of interest from OpenStreetMap, 155 neighborhoods derived from ViaCEP, 400 days of hourly weather from Open-Meteo, and holidays. On top of that, a generator places 907 devices of 15 types and 130 agents and simulates 12 months, about 55,000 incidents, with patterns the models never see.',
     ],
     flow: [
       { title: 'Digital twin', detail: 'Devices, agents, vehicles and incidents on real streets' },
@@ -228,7 +228,7 @@ export const workEn = {
     category: 'Machine learning · Full stack',
     summary:
       'Tells which crop to plant in a Brazilian municipality from the soil analysis and the local climate: a Random Forest over 22 crops, regional harvest news read by an LLM, and IBGE price and yield data.',
-    role: 'Team of 3. My part: authentication, climate, news and IBGE services, the LLM news reading, tests, CI and the frontend redesign',
+    role: 'Team of 3. Responsibilities: authentication, climate, news and IBGE services, the LLM news reading, tests, CI and the frontend redesign',
     status: 'College project',
     overview: [
       'You sign in, pick a municipality and enter the soil’s N, P and K. KiPlanto fetches the local climate from Open-Meteo, runs a 100-tree Random Forest that chooses among 22 crops and returns the top 3 with the model’s confidence, the exact values that went into the model, the IBGE price and yield of each crop (municipality, state and Brazil) and the region’s harvest news, which can reorder close candidates.',
@@ -345,11 +345,11 @@ export const workEn = {
     category: 'RAG · Applied research',
     summary:
       'A self-hostable RAG assistant for agricultural technical support. It answers from PDF manuals, adapts to the reader and tags every answer with a hallucination score from 0 to 1.',
-    role: 'Team project (FAPESP research): web interface, deployment and conversations',
+    role: 'Team project (volunteer undergraduate research): web interface, deployment and conversations',
     status: 'Research project',
     overview: [
       'SmartB100 turns a folder of agricultural PDFs into a question-answering service backed by a local LLM. Answers come from retrieved passages, not from the model’s memory, and are written for beginner, intermediate or expert readers.',
-      'Another researcher started the project and the team carried it on. My part: the React web interface (authentication, conversation history, feedback on answers and a hallucination metrics panel), the Docker and nginx deployment, the move to Qdrant Cloud, intent detection and the conversations API.',
+      'Another researcher started the project and the team carried it on. Responsibilities: the React web interface (authentication, conversation history, feedback on answers and a hallucination metrics panel), the Docker and nginx deployment, the move to Qdrant Cloud, intent detection and the conversations API.',
     ],
     flow: [
       { title: 'PDF manuals', detail: 'Semantic chunking and indexing' },
@@ -365,7 +365,7 @@ export const workEn = {
       },
       {
         title: 'Feedback the reader can give',
-        body: 'In the interface I built, the reader marks an answer as hallucinated or not, and a panel charts those labels so the team can compare the automatic score with human judgment.',
+        body: 'In the interface built for the project, the reader marks an answer as hallucinated or not, and a panel charts those labels so the team can compare the automatic score with human judgment.',
       },
       {
         title: 'A modular monolith, on purpose',

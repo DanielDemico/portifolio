@@ -31,22 +31,22 @@ export const pt: Dictionary = {
   },
   hero: {
     role: 'Desenvolvedor Backend, se especializando em DevOps e Segurança',
-    tagline: 'Estruturo ambientes conteinerizados em nuvem (GCP e AWS), configuro camadas de borda e desenvolvo automações e testes ponta a ponta para manter aplicações seguras, enxutas e resilientes em produção.',
-    ctaPrimary: 'Ver meu trabalho',
+    tagline: 'Estruturação de ambientes conteinerizados em nuvem (GCP e AWS), configuração de camadas de borda e desenvolvimento de automações e testes ponta a ponta para manter aplicações seguras, enxutas e resilientes em produção.',
+    ctaPrimary: 'Ver projetos',
     location: 'Tupã - Brasil',
   },
   about: {
     eyebrow: '01 — Sobre',
-    title: 'Um pouco sobre mim',
+    title: 'Perfil profissional',
     paragraphs: [
-      'Sou Daniel Demico, profissional de tecnologia formado em Big Data no Agronegócio pela FATEC Shunji Nishimura, com foco em DevOps, infraestrutura em nuvem e segurança de aplicações. Minha base combina engenharia de software, automação e pesquisa aplicada: fui bolsista de iniciação científica pela FAPESP (Projeto SB100), onde atuei no desenvolvimento de arquiteturas RAG com controle de alucinação em LLMs, experiência que consolidou meu rigor em validação empírica e confiabilidade de sistemas. Também passei pela área de Inteligência de Mercado da Jacto Portáteis, construindo automações e pipelines de extração de dados em Python voltados para ganho de escala e eliminação de gargalos operacionais.',
-      'Na Sinalterra, onde sou cofundador e desenvolvedor, colaborei diretamente na conteinerização, na operação em produção e na evolução da infraestrutura em nuvem da plataforma — participando desde a arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) até a migração para o Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). Nesse ambiente, atuei na configuração da camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e desenvolvi suítes automatizadas de testes unitários e de integração ponta a ponta para validar pipelines geoespaciais com dados reais. Trabalho diariamente com Linux, Docker, Python, C# (.NET), PostgreSQL e Flyway, conectando desenvolvimento, automação e operação segura.',
+      'Profissional de tecnologia formado em Big Data no Agronegócio pela FATEC Shunji Nishimura, com foco em DevOps, infraestrutura em nuvem e segurança de aplicações. A formação combina engenharia de software, automação e pesquisa aplicada: como aluno voluntário de iniciação científica no Projeto SB100 (FAPESP), atuou no desenvolvimento de arquiteturas RAG com controle de alucinação em LLMs, experiência que consolidou o rigor em validação empírica e confiabilidade de sistemas. Na área de Inteligência de Mercado da Jacto Portáteis, desenvolveu automações e pipelines de extração de dados em Python voltados para ganho de escala e eliminação de gargalos operacionais.',
+      'Na Sinalterra, como cofundador e desenvolvedor, atua na conteinerização, na operação em produção e na evolução da infraestrutura em nuvem da plataforma, da arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) à migração para o Google Cloud Platform (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). É responsável pela camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e pelas suítes automatizadas de testes unitários e de integração ponta a ponta que validam pipelines geoespaciais com dados reais. Stack do dia a dia: Linux, Docker, Python, C# (.NET), PostgreSQL e Flyway, conectando desenvolvimento, automação e operação segura.',
     ],
   },
   skills: {
     eyebrow: '02 — Habilidades',
     title: 'Ferramentas e tecnologias',
-    subtitle: 'Tudo o que uso no trabalho e nos projetos abaixo, agrupado por área.',
+    subtitle: 'Tecnologias usadas no trabalho e nos projetos abaixo, agrupadas por área.',
     groups: {
       devops: 'DevOps & Cloud',
       backend: 'Backend & APIs',
@@ -60,7 +60,7 @@ export const pt: Dictionary = {
     eyebrow: '03 — Projetos',
     title: 'Trabalhos selecionados',
     subtitle:
-      'Sistemas que projetei, construí e coloquei para rodar: da visão computacional em tempo real à infraestrutura onde este site roda.',
+      'Sistemas projetados, construídos e colocados em produção: da visão computacional em tempo real à infraestrutura onde este site roda.',
     flagship: 'Projeto principal',
     details: 'Detalhes técnicos',
     viewCode: 'Código-fonte',
@@ -79,7 +79,7 @@ export const pt: Dictionary = {
     gridTitle: 'Todos os projetos',
     labels: {
       year: 'Ano',
-      role: 'Meu papel',
+      role: 'Atuação',
       status: 'Situação',
       stack: 'Stack',
       overview: 'Visão geral',
@@ -87,7 +87,7 @@ export const pt: Dictionary = {
       decisions: 'Decisões técnicas',
       numbers: 'Em números',
       screens: 'Telas',
-      lessons: 'O que aprendi',
+      lessons: 'Aprendizados',
       code: 'Código-fonte',
       privateRepo: 'Repositório privado',
       allProjects: 'Todos os projetos',
@@ -111,21 +111,21 @@ export const pt: Dictionary = {
     },
     end: {
       title: 'Quer conversar sobre algum deles?',
-      body: 'Posso mostrar o código, as escolhas que fiz e o que eu faria diferente.',
+      body: 'Código, decisões técnicas e pontos de melhoria de cada projeto podem ser apresentados em detalhe.',
       home: 'Voltar ao início',
     },
   },
   work: workPt,
   experience: {
     eyebrow: '04 — Experiência',
-    title: 'Onde já trabalhei',
+    title: 'Trajetória profissional',
     items: {
       sinalterra: {
         period: '2025 — Atual',
         role: 'Desenvolvedor',
         company: 'Sinalterra',
         description:
-          'Conteinerização, operação em produção e evolução da infraestrutura em nuvem da plataforma: da arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) à migração para o Google Cloud (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). Configurei a camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e escrevi suítes de testes unitários e de integração ponta a ponta que validam pipelines geoespaciais com dados reais.',
+          'Conteinerização, operação em produção e evolução da infraestrutura em nuvem da plataforma: da arquitetura inicial na AWS (EC2, RDS, Docker, Nginx, Celery e RabbitMQ) à migração para o Google Cloud (Cloud Run, Cloud SQL, Cloud Storage e Artifact Registry). Configuração da camada de borda e segurança com Cloudflare (proxy reverso, CDN e terminação SSL) e desenvolvimento de suítes de testes unitários e de integração ponta a ponta que validam pipelines geoespaciais com dados reais.',
       },
       jacto: {
         period: '2024 — 2025',
@@ -138,8 +138,8 @@ export const pt: Dictionary = {
   },
   contact: {
     eyebrow: '05 — Contato',
-    title: 'Vamos construir algo juntos',
-    body: 'Se algum problema anda tirando o seu sono, vai ser um prazer transformar essa dor de cabeça em uma solução elegante, que simplesmente funciona. Me chama no WhatsApp e a gente conversa.',
+    title: 'Tem um projeto em mente?',
+    body: 'Problemas que tiram o sono merecem soluções elegantes, que simplesmente funcionam. Será um prazer ajudar a transformar essa dor de cabeça em resultado. Entre em contato pelo WhatsApp.',
     cta: 'Chamar no WhatsApp',
     whatsappMessage: 'Olá! Vi seu portfólio e gostaria de conversar.',
   },

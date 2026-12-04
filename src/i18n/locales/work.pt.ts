@@ -79,7 +79,7 @@ export const workPt: Dictionary['work'] = {
     role: 'Arquitetura, painel admin em Go, scripts e CI/CD',
     status: 'Em produção: este site roda nela',
     overview: [
-      'A VM tinha containers soltos, cada um numa porta, logs crescendo sem limite e nenhuma visão do que acontecia lá dentro. Transformei isso num laboratório e reorganizei tudo como se fosse produção, numa máquina de 1 vCPU ARM, sem custo.',
+      'A VM tinha containers soltos, cada um numa porta, logs crescendo sem limite e nenhuma visão do que acontecia lá dentro. Isso virou um laboratório, reorganizado como se fosse produção, numa máquina de 1 vCPU ARM, sem custo.',
       'O tráfego segue um único caminho: a Cloudflare (TLS, proteção contra DDoS, WAF), depois um Cloudflare Tunnel de saída aberto de dentro da VM, depois o Traefik escutando só em 127.0.0.1 e, por fim, cada sistema. O IP da VM não aparece no DNS e nenhuma porta web fica aberta para a internet. Publicar um container novo leva quatro labels.',
     ],
     flow: [
@@ -139,12 +139,12 @@ export const workPt: Dictionary['work'] = {
     title: 'F.O.G.O.',
     category: 'Cidade inteligente · Machine learning · IoT',
     summary:
-      'Uma central de operações para Marília (SP) que percebe, antecipa e recomenda. Ela roda sobre um gêmeo digital que construí com dados abertos reais, porque o desafio não trazia dados.',
+      'Uma central de operações para Marília (SP) que percebe, antecipa e recomenda. Ela roda sobre um gêmeo digital construído com dados abertos reais, porque o desafio não trazia dados.',
     role: 'Sistema inteiro: simulação, backend, modelos de ML e interface',
     status: 'Feito para um desafio',
     overview: [
       'O F.O.G.O. tem quatro módulos. A FORJA é o inventário, com tipos de equipamento criados sem código, máquina de estados e ordens de serviço. O ARGOS é o mapa ao vivo, com alertas agrupados por causa provável e despacho. O DELFOS reúne sete módulos de previsão e recomendação. O EPIMETEU confere cada previsão com o que de fato aconteceu.',
-      'Não havia dados, então construí a cidade: 5,5 mil vias e 469 pontos de interesse do OpenStreetMap, 155 bairros derivados do ViaCEP, 400 dias de clima por hora do Open-Meteo e os feriados. Sobre isso, um gerador posiciona 907 equipamentos de 15 tipos e 130 agentes e simula 12 meses, cerca de 55 mil ocorrências, com padrões que os modelos nunca veem.',
+      'Não havia dados, então a cidade foi construída do zero: 5,5 mil vias e 469 pontos de interesse do OpenStreetMap, 155 bairros derivados do ViaCEP, 400 dias de clima por hora do Open-Meteo e os feriados. Sobre isso, um gerador posiciona 907 equipamentos de 15 tipos e 130 agentes e simula 12 meses, cerca de 55 mil ocorrências, com padrões que os modelos nunca veem.',
     ],
     flow: [
       { title: 'Gêmeo digital', detail: 'Equipamentos, agentes, veículos e ocorrências nas vias reais' },
@@ -205,7 +205,7 @@ export const workPt: Dictionary['work'] = {
     category: 'Machine learning · Full stack',
     summary:
       'Diz qual cultura plantar num município a partir da análise de solo e do clima local: um Random Forest com 22 culturas, notícias de colheita da região lidas por um LLM e dados de preço e produtividade do IBGE.',
-    role: 'Equipe de 3. Minha parte: autenticação, serviços de clima, notícias e IBGE, a leitura das notícias por LLM, testes, CI e o redesenho do frontend',
+    role: 'Equipe de 3. Responsabilidades: autenticação, serviços de clima, notícias e IBGE, a leitura das notícias por LLM, testes, CI e o redesenho do frontend',
     status: 'Projeto da faculdade',
     overview: [
       'Você entra, escolhe o município e informa o N, o P e o K do solo. O KiPlanto busca o clima local no Open-Meteo, roda um Random Forest de 100 árvores que escolhe entre 22 culturas e devolve as três mais prováveis com a confiança do modelo, os valores exatos que entraram no modelo, o preço e a produtividade de cada cultura no IBGE (município, estado e Brasil) e as notícias de colheita da região, que podem reordenar candidatas próximas.',
@@ -322,11 +322,11 @@ export const workPt: Dictionary['work'] = {
     category: 'RAG · Pesquisa aplicada',
     summary:
       'Um assistente RAG auto-hospedável para suporte técnico agrícola. Ele responde a partir de manuais em PDF, se adapta a quem pergunta e marca cada resposta com uma nota de alucinação de 0 a 1.',
-    role: 'Projeto em equipe (iniciação científica FAPESP): interface web, implantação e conversas',
+    role: 'Projeto em equipe (iniciação científica voluntária): interface web, implantação e conversas',
     status: 'Projeto de pesquisa',
     overview: [
       'O SmartB100 transforma uma pasta de PDFs agrícolas num serviço de perguntas e respostas com um LLM local. As respostas saem dos trechos recuperados, não da memória do modelo, e são escritas para leitores iniciantes, intermediários ou especialistas.',
-      'Outro pesquisador começou o projeto e a equipe deu continuidade. Minha parte: a interface web em React (autenticação, histórico de conversas, avaliação das respostas e um painel de métricas de alucinação), a implantação com Docker e nginx, a migração para o Qdrant Cloud, a detecção de intenção e a API de conversas.',
+      'Outro pesquisador começou o projeto e a equipe deu continuidade. Responsabilidades: a interface web em React (autenticação, histórico de conversas, avaliação das respostas e um painel de métricas de alucinação), a implantação com Docker e nginx, a migração para o Qdrant Cloud, a detecção de intenção e a API de conversas.',
     ],
     flow: [
       { title: 'Manuais em PDF', detail: 'Divisão semântica em trechos e indexação' },
@@ -342,7 +342,7 @@ export const workPt: Dictionary['work'] = {
       },
       {
         title: 'Retorno de quem lê',
-        body: 'Na interface que construí, quem lê marca se a resposta alucinou ou não, e um painel mostra esses rótulos em gráfico para a equipe comparar a nota automática com o julgamento humano.',
+        body: 'Na interface desenvolvida, quem lê marca se a resposta alucinou ou não, e um painel mostra esses rótulos em gráfico para a equipe comparar a nota automática com o julgamento humano.',
       },
       {
         title: 'Monólito modular, de propósito',
